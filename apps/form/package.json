@@ -34,12 +34,6 @@
     "preview": "vite preview",
     "prepare": "husky install"
   },
-  "lint-staged": {
-    "**/*.{js,ts,tsx,json,css,md}": [
-      "eslint --fix",
-      "prettier --write"
-    ]
-  },
   "dependencies": {
     "@repo/shared": "workspace:*",
     "react": "^19.0.0",
