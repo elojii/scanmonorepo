@@ -1,14 +1,9 @@
-import { Checks, PrivateScanConfig, PublicScanConfig, ScanErrorType } from "../Types";
+import { Checks, PrivateScanConfig, PublicScanConfig, ScanErrorType } from '../Types';
 
 export const isValidEmail = (text: string): boolean =>
-  /^[\p{L}\p{N}.!#$%&'*+/=?^_`{|}~-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]{2,})+$/u.test(
-    text
-  );
+  /^[\p{L}\p{N}.!#$%&'*+/=?^_`{|}~-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]{2,})+$/u.test(text);
 export const isNumeric = (value: unknown): boolean => {
-  return (
-    typeof value === "number" ||
-    (typeof value === "string" && !isNaN(Number(value)))
-  );
+  return typeof value === 'number' || (typeof value === 'string' && !isNaN(Number(value)));
 };
 export const isTrimmed = (text: string): boolean => {
   return text === text.trim();
@@ -40,7 +35,9 @@ export const mergePrivateAndUserConfigs = (
   return mergedConfig;
 };
 
-export const formattedErrors = <Keys extends string | number | symbol>(errors: ScanErrorType[]): Record<Keys, string[]> => {
+export const formattedErrors = <Keys extends string | number | symbol>(
+  errors: ScanErrorType[],
+): Record<Keys, string[]> => {
   return errors.reduce<Record<Keys, string[]>>(
     (acc, { _errorField, _errorMessage }) => {
       const field = _errorField as Keys;

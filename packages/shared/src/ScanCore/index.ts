@@ -1,12 +1,12 @@
-import { PrivateScanConfig, PublicScanConfig, ScanType } from "../Types";
-import { mergePrivateAndUserConfigs } from "../Utils";
-import scan_config from "../scan.config"
+import { PrivateScanConfig, PublicScanConfig, ScanType } from '../Types';
+import { mergePrivateAndUserConfigs } from '../Utils';
+import scan_config from '../scan.config';
 
 export class ScanObject {
   private _scanConfig: PrivateScanConfig;
   constructor(
     public _scanStore: ScanStore,
-    private config?: Partial<PublicScanConfig>
+    private config?: Partial<PublicScanConfig>,
   ) {
     this._scanConfig = mergePrivateAndUserConfigs(scan_config, this.config);
   }
@@ -60,5 +60,4 @@ export class ScanStore {
   }
 }
 
-export const scan = (config?: Partial<PublicScanConfig>) =>
-  new ScanObject(new ScanStore(), config);
+export const scan = (config?: Partial<PublicScanConfig>) => new ScanObject(new ScanStore(), config);

@@ -1,8 +1,18 @@
-# bash .husky/scripts/pre-push.sh
+#!/bin/bash
 
-if git diff --cached --name-only | grep -q '^apps/form/'; then
+if [ -f ".skip-version-bump" ]; then
+  echo "Skipping version bump to avoid recursion."
+  rm -f .skip-version-bump
+  exit 0
+fi
+
+
+if git diff --name-only origin/main..HEAD | grep -q '^apps/form/'; then
   echo "Changes detected in apps/form, running version bump..."
   bash apps/form/scripts/pre-push.sh
 fi
 
-git push origin main
+# Allow the version bump script to push now
+touch .skip-version-bump
+
+git push

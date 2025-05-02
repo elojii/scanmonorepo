@@ -1,4 +1,4 @@
-import { ScanError } from "../Errors";
+import { ScanError } from '../Errors';
 
 interface Resolver<TArgs extends unknown[]> {
   handle: (...args: TArgs) => ScanError | undefined;

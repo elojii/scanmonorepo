@@ -1,12 +1,12 @@
 import { useForm } from "./ScanForm/useForm";
-import { ScanResolver } from "./ScanValidation/ScanResolver";
 import { ScanSchema, scanCore } from "@repo/shared";
+import { ScanResolver } from "./ScanValidation/ScanResolver";
+
 type LoginForm = {
   name: string;
   age: string;
 };
 
-//resolvers should not included here (not even optional)
 const chainOfChecks: ScanSchema<LoginForm> = {
   age: scanCore.scan().minLength(22),
   name: scanCore.scan().minLength(32),
@@ -15,8 +15,8 @@ const chainOfChecks: ScanSchema<LoginForm> = {
 export default function App() {
   const { register, handleSubmit, errors, useManipulate } = useForm<LoginForm>({
     defaultSchema: {
-      age: "12323",
-      name: "mantula.andrey@gmail.com",
+      age: "asdasdasdasdasda6543233 ",
+      name: "test@gmail.com",
     },
     onSuccess: (data) => console.log(data),
     resolver: ScanResolver<LoginForm>(chainOfChecks),

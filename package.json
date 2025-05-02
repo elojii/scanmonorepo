@@ -1,20 +1,23 @@
 {
   "name": "library",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "lint": "eslint .",
+    "prettier": "prettier --write .",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
+    "eslint": "^9.25.1",
+    "globals": "^15.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.0",
     "prettier": "^3.5.3",
     "turbo": "^2.5.2",
-    "typescript": "5.8.2",
-    "prepare": "husky install"
+    "typescript": "5.8.2"
   },
   "lint-staged": {
     "**/*.{js,ts,tsx,json,css,md}": [

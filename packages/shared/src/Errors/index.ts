@@ -1,4 +1,4 @@
-import { ErrorHandler, FormError } from "../Types";
+import { ErrorHandler, FormError } from '../Types';
 
 export interface ErrorBuilder {
   setErrorMessage(errorMessage: string): void;
@@ -31,13 +31,11 @@ export class ScanErrorDirector {
   }
 }
 
-export const scanErrorDirector = new ScanErrorDirector()
+export const scanErrorDirector = new ScanErrorDirector();
 
 export class ScanError {
-  public _errorMessage: string =
-    "default error message (change me with setErrorMessage)";
-  public _errorField: string =
-    "default error field (change me with setErrorField)";
+  public _errorMessage: string = 'default error message (change me with setErrorMessage)';
+  public _errorField: string = 'default error field (change me with setErrorField)';
 
   public setErrorMessage(errorMessage: string) {
     this._errorMessage = errorMessage;
@@ -53,7 +51,7 @@ export class MinError extends ScanError implements ErrorHandler {
   constructor(
     private errorMsg: (minLength: string) => string,
     private minLength: string,
-    private userErrorMsg?: (minLength: string) => string
+    private userErrorMsg?: (minLength: string) => string,
   ) {
     super();
     this.msg = this.userErrorMsg || this.errorMsg;
@@ -73,7 +71,7 @@ export class EmailError extends ScanError implements ErrorHandler {
   private msg: () => string;
   constructor(
     private errorMsg: () => string,
-    private userErrorMsg?: () => string
+    private userErrorMsg?: () => string,
   ) {
     super();
     this.msg = this.userErrorMsg || this.errorMsg;
@@ -93,7 +91,7 @@ export class GenericError extends ScanError implements ErrorHandler {
   private msg: () => string;
   constructor(
     private errorMsg: () => string,
-    private userErrorMsg?: () => string
+    private userErrorMsg?: () => string,
   ) {
     super();
     this.msg = this.userErrorMsg || this.errorMsg;
@@ -113,7 +111,7 @@ export class NumericError extends ScanError implements ErrorHandler {
   private msg: () => string;
   constructor(
     private errorMsg: () => string,
-    private userErrorMsg?: () => string
+    private userErrorMsg?: () => string,
   ) {
     super();
     this.msg = this.userErrorMsg || this.errorMsg;
@@ -137,7 +135,7 @@ export class TrimError extends ScanError implements ErrorHandler {
   private msg: () => string;
   constructor(
     private errorMsg: () => string,
-    private userErrorMsg?: () => string
+    private userErrorMsg?: () => string,
   ) {
     super();
     this.msg = this.userErrorMsg || this.errorMsg;
