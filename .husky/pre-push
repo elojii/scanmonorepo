@@ -1,0 +1,8 @@
+# bash .husky/scripts/pre-push.sh
+
+if git diff --cached --name-only | grep -q '^apps/form/'; then
+  echo "Changes detected in apps/form, running version bump..."
+  bash apps/form/scripts/pre-push.sh
+fi
+
+git push origin main

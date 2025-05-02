@@ -1,0 +1,67 @@
+{
+  "name": "@elojii/scan",
+  "version": "1.1.5",
+  "description": "React form library with validation",
+  "type": "module",
+  "keywords": [
+    "form",
+    "scan",
+    "npm"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/@elojii/scan.umd.cjs",
+  "module": "./dist/@elojii/scan.js",
+  "exports": {
+    ".": {
+      "import": "./dist/@elojii/scan.js",
+      "require": "./dist/@elojii/scan.umd.cjs"
+    }
+  },
+  "types": "./dist/@elojii/scan.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elojii/scan.git"
+  },
+  "author": "elojii",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "prettier": "prettier --write .",
+    "preview": "vite preview",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "**/*.{js,ts,tsx,json,css,md}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@repo/shared": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.13",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "prettier": "3.5.3",
+    "prompts": "^2.4.2",
+    "typescript": "~5.7.2",
+    "typescript-eslint": "^8.24.1",
+    "vite": "^6.2.0",
+    "vite-plugin-dts": "^4.5.3"
+  }
+}
