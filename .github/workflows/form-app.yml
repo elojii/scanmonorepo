@@ -55,8 +55,8 @@ jobs:
         with:
           node-version: 18
 
-      - name: Install dependencies (form app only)
-        run: pnpm install --filter ./apps/form --workspace-concurrency 1
+      - name: Install dependencies
+        run: pnpm install --filter ./apps/form
 
       - name: Build shared library first
         run: pnpm --filter ./packages/shared build
