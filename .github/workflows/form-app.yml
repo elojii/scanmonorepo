@@ -35,8 +35,8 @@ jobs:
         run: pnpm prettier --filter ./apps/form...
 
       - name: Lint
-        run: pnpm lint --filter ./apps/form...
-
+        run: pnpm --filter ./apps/form... lint
+      
   publish:
     runs-on: ubuntu-latest
     needs: lint
