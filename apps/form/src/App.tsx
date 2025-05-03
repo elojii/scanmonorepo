@@ -15,7 +15,7 @@ const chainOfChecks: ScanSchema<LoginForm> = {
 export default function App() {
   const { register, handleSubmit, errors, useManipulate } = useForm<LoginForm>({
     defaultSchema: {
-      age: "1234567891011loh12344567789",
+      age: "123456789101112loh12344567789",
       name: "test@gmail.com",
     },
     onSuccess: (data) => console.log(data),

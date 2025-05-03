@@ -56,14 +56,13 @@ jobs:
           node-version: 18
 
       - name: Install dependencies
-        run: pnpm install --filter ./apps/form...
-        
+        run: pnpm install
 
       - name: Build shared library first
         run: pnpm --filter ./packages/shared build
 
       - name: Build with dependencies
-        run: pnpm --filter ./apps/form build --workspace-concurrency=1
+        run: pnpm --filter ./apps/form --workspace-concurrency=1 run build
 
       - name: Set up npm authentication
         run: |
