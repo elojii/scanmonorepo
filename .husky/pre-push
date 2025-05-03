@@ -15,5 +15,4 @@ fi
 # Allow the version bump script to push now
 touch .skip-version-bump
 
-git pull --rebase origin main
 git push origin main
