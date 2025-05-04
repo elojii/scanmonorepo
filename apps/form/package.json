@@ -35,11 +35,11 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@repo/shared": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@repo/shared": "workspace:*",
     "@eslint/js": "^9.21.0",
     "@rollup/plugin-alias": "^5.1.1",
     "@types/node": "^22.13.13",
