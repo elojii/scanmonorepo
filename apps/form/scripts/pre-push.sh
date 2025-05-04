@@ -33,7 +33,9 @@ echo "Selected version bump: $VERSION_TYPE" > /dev/tty
 cd apps/form
 pnpm version $VERSION_TYPE --no-git-tag-version
 
-git add package.json package-lock.json ../../pnpm-lock.yaml
+REPO_ROOT=$(git rev-parse --show-toplevel)
+cd "$REPO_ROOT"
+git add pnpm-lock.yaml apps/form/package.json apps/form/package-lock.json
 
 git status
 
