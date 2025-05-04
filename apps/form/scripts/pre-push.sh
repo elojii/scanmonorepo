@@ -32,8 +32,10 @@ echo "Selected version bump: $VERSION_TYPE" > /dev/tty
 
 cd apps/form
 pnpm version $VERSION_TYPE --no-git-tag-version
-cd ../..
+
 git add package.json
+
+git status
 
 echo "Creating a bump commit..."
 git commit -m "chore: bump version ($VERSION_TYPE) for apps/form"
