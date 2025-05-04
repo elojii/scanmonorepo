@@ -78,5 +78,8 @@ jobs:
           echo "=== GIT STATUS ==="
           git status
 
+      - name: Check lockfile diff
+        run: git diff pnpm-lock.yaml
+
       - name: Bump version and publish to npm
         run: pnpm publish --filter ./apps/form --access public
