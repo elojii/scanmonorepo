@@ -33,7 +33,7 @@ echo "Selected version bump: $VERSION_TYPE" > /dev/tty
 cd apps/form
 pnpm version $VERSION_TYPE --no-git-tag-version
 
-git add package.json package-lock.json
+git add package.json package-lock.json pnpm-lock.yaml
 
 git status
 
