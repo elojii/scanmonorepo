@@ -56,7 +56,7 @@ jobs:
           node-version: 18
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: Build shared library first
         run: pnpm --filter ./packages/shared build
