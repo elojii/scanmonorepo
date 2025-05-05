@@ -63,9 +63,6 @@ importers:
 
   apps/form:
     dependencies:
-      '@repo/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       react:
         specifier: ^19.0.0
         version: 19.1.0
@@ -76,6 +73,9 @@ importers:
       '@eslint/js':
         specifier: ^9.21.0
         version: 9.25.0
+      '@repo/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@rollup/plugin-alias':
         specifier: ^5.1.1
         version: 5.1.1(rollup@4.40.1)
