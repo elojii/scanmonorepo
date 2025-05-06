@@ -1,6 +1,6 @@
 import { useForm } from "./ScanForm/useForm";
 import { ScanResolver } from "./ScanValidation/ScanResolver";
-import { scanCore } from "@repo/shared";
+import { scan } from "@repo/shared";
 
 import type {
   MinLengthResolverInterface,
@@ -11,8 +11,6 @@ import type {
   PublicScanConfig,
   ScanSchema,
 } from "@repo/shared";
-
-const scan = scanCore.scan;
 
 export { scan, useForm, ScanResolver };
 
