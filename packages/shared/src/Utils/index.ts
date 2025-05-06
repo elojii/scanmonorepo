@@ -51,3 +51,7 @@ export const formattedErrors = <Keys extends string | number | symbol>(
     {} as Record<Keys, string[]>,
   );
 };
+
+export function normalizeArgs<T>(...args: unknown[]): T[] {
+  return args.filter(Boolean) as T[];
+}

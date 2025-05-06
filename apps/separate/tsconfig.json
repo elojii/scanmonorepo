@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "target": "ES6",
+    "lib": ["ES6", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "noImplicitAny": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmitOnError": true,
+    "emitDeclarationOnly": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@repo/shared": ["../../packages/shared/dist/src"],
+      "@repo/shared/*": ["../../packages/shared/dist/src/*"],
+      "src/*": ["./src/*"]
+    }
+  },
+  "references": [{ "path": "../../packages/shared" }],
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "tests"]
+}

@@ -83,7 +83,7 @@ export function ScanResolver<InputValues extends Record<string, string>>(
       for (const scan of schema[field]._scanStore.scans) {
         const result = scan.resolver.handle.apply(scan.resolver, [
           field,
-          ...normalizeArgs(scan.value, inputValues[field as keyof InputValues]),
+          ...utils.normalizeArgs(scan.value, inputValues[field as keyof InputValues]),
         ]);
 
         if (result) errors.push(result);
@@ -94,6 +94,6 @@ export function ScanResolver<InputValues extends Record<string, string>>(
   };
 }
 
-function normalizeArgs<T>(...args: unknown[]): T[] {
-  return args.filter(Boolean) as T[];
-}
+// function normalizeArgs<T>(...args: unknown[]): T[] {
+//   return args.filter(Boolean) as T[];
+// }
