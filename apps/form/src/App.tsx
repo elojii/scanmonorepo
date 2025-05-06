@@ -1,5 +1,5 @@
 import { useForm } from "./ScanForm/useForm";
-import { ScanSchema, scanCore } from "@repo/shared";
+import { ScanSchema, scan } from "@repo/shared";
 import { ScanResolver } from "./ScanValidation/ScanResolver";
 
 type LoginForm = {
@@ -8,8 +8,8 @@ type LoginForm = {
 };
 
 const chainOfChecks: ScanSchema<LoginForm> = {
-  age: scanCore.scan().minLength(22),
-  name: scanCore.scan().minLength(32),
+  age: scan().minLength(22),
+  name: scan().minLength(32),
 };
 
 export default function App() {
