@@ -8,7 +8,7 @@ type LoginForm = {
 };
 
 const chainOfChecks: ScanSchema<LoginForm> = {
-  age: scan().minLength(24),
+  age: scan().minLength(25),
   name: scan().minLength(32),
 };
 
