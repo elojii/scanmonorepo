@@ -20,8 +20,8 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@repo/shared": ["../../packages/shared/src"],
-      "@repo/shared/*": ["../../packages/shared/src/*"]
+      "@repo/shared": ["../../packages/shared/dist/src/index.d.ts"],
+      "@repo/shared/*": ["../../packages/shared/dist/src/*"]
     }
   },
   "references": [{ "path": "../../packages/shared" }],
