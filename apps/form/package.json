@@ -16,8 +16,7 @@
   "exports": {
     ".": {
       "import": "./dist/@elojii/scan.js",
-      "require": "./dist/@elojii/scan.umd.cjs",
-      "types": "./dist/@elojii/scan.d.ts"
+      "require": "./dist/@elojii/scan.umd.cjs"
     }
   },
   "types": "./dist/@elojii/scan.d.ts",

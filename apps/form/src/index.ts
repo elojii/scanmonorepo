@@ -1,6 +1,5 @@
 import { useForm } from "./ScanForm/useForm";
 import { ScanResolver } from "./ScanValidation/ScanResolver";
-import { scan } from "@repo/shared";
 
 import type {
   MinLengthResolverInterface,
@@ -12,7 +11,8 @@ import type {
   ScanSchema,
 } from "@repo/shared";
 
-export { scan, useForm, ScanResolver };
+export { useForm, ScanResolver };
+export { scan } from "@repo/shared";
 
 export type {
   MinLengthResolverInterface,
