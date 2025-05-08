@@ -19,7 +19,7 @@
       "require": "./dist/@elojii/scan.umd.cjs"
     }
   },
-  "types": "./dist/@elojii/scan.d.ts",
+  "types": "./dist/scan.d.ts",
   "repository": {
     "type": "git",
     "url": "https://github.com/elojii/scan.git"

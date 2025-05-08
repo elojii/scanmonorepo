@@ -7,11 +7,16 @@ import { resolve } from "path";
 export default defineConfig({
   plugins: [
     react(),
-    dts({ insertTypesEntry: true }),
+    dts({
+      insertTypesEntry: true,
+      rollupTypes: true,
+      staticImport: true,
+    }),
     alias({
       entries: [{ find: "@repo/shared", replacement: resolve(__dirname, "../../packages/shared/src") }],
     }),
   ],
+
   build: {
     lib: {
       entry: resolve(__dirname, "src/index.ts"),
