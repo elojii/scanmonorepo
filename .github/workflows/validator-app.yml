@@ -1,4 +1,4 @@
-name: Form App - CI/CD
+name: Validator App - CI/CD
 
 on:
   push:
