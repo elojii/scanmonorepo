@@ -1,4 +1,4 @@
-import { ScanSchema, scanCore } from '@repo/shared';
+import { ScanSchema, scan } from '@repo/shared';
 import { testAsArray, testAsObject } from './Interface';
 
 type FormSchema = {
@@ -7,8 +7,8 @@ type FormSchema = {
 };
 
 const schema: ScanSchema<FormSchema> = {
-  text1: scanCore.scan().minLength(2),
-  text2: scanCore.scan().minValue(2),
+  text1: scan().minLength(2),
+  text2: scan().minValue(2),
 };
 
 const testObject = testAsObject(schema);

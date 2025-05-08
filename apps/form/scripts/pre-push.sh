@@ -12,7 +12,7 @@ if [ "$CURRENT_BRANCH" != "main" ]; then
   exit 0
 fi
 
-echo "Select version bump:" > /dev/tty
+echo "Select version bump for the form app:" > /dev/tty
 echo "1) Patch" > /dev/tty
 echo "2) Minor" > /dev/tty
 echo "3) Major" > /dev/tty

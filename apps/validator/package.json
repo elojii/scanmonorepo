@@ -16,10 +16,10 @@
   "exports": {
     ".": {
       "import": "./dist/@elojii/validator.js",
-      "require": "./dist/@elojii/validator.umd.cjs"
+      "require": "./dist/@elojii/validator.umd.cjs",
+      "types": "./dist/validator.d.ts"
     }
   },
-  "types": "./dist/@elojii/validator.d.ts",
   "author": "elojii",
   "license": "MIT",
   "scripts": {

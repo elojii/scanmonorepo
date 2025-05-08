@@ -19,6 +19,11 @@
     "turbo": "^2.5.2",
     "typescript": "5.8.2"
   },
+  "pnpm": {
+    "overrides": {
+      "vite": "6.3.4"
+    }
+  },
   "lint-staged": {
     "**/*.{js,ts,tsx,json,css,md}": [
       "eslint --fix",

@@ -19,10 +19,10 @@
     "emitDeclarationOnly": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
+    "preserveSymlinks": false,
     "paths": {
-      "@repo/shared": ["../../packages/shared/dist/src"],
-      "@repo/shared/*": ["../../packages/shared/dist/src/*"],
-      "src/*": ["./src/*"]
+      "@repo/shared": ["../../packages/shared"],
+      "@repo/shared/*": ["../../packages/shared/src/*"]
     }
   },
   "references": [{ "path": "../../packages/shared" }],
