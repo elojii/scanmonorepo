@@ -19,7 +19,7 @@ const resultObject = testObject({ text1: 'lala', text2: 'lala' });
 const resultArray = testArray([
   { text1: 121, text2: 1 },
   { text1: 122, text2: 12 },
-  { text1: 122, text2: 1 },
+  { text1: 123, text2: 1 },
 ]); // binder here invokes vlaidation
 
 console.log(resultObject);
