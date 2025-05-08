@@ -16,10 +16,10 @@
   "exports": {
     ".": {
       "import": "./dist/@elojii/scan.js",
-      "require": "./dist/@elojii/scan.umd.cjs"
+      "require": "./dist/@elojii/scan.umd.cjs",
+      "types": "./dist/scan.d.ts"
     }
   },
-  "types": "./dist/scan.d.ts",
   "repository": {
     "type": "git",
     "url": "https://github.com/elojii/scan.git"
