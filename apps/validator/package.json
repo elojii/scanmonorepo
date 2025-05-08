@@ -1,6 +1,6 @@
 {
   "name": "@elojii/validator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Validation for the scan schema",
   "type": "module",
   "keywords": [

@@ -3,18 +3,18 @@ import { mergePrivateAndUserConfigs } from '../Utils';
 import scan_config from '../scan.config';
 
 export class ScanObject {
-  private _scanConfig: PrivateScanConfig;
+  #scanConfig: PrivateScanConfig;
   constructor(
     public _scanStore: ScanStore,
-    private config?: Partial<PublicScanConfig>,
+    public config?: Partial<PublicScanConfig>,
   ) {
-    this._scanConfig = mergePrivateAndUserConfigs(scan_config, this.config);
+    this.#scanConfig = mergePrivateAndUserConfigs(scan_config, this.config);
   }
 
   minValue(minValue: number, errorMsg?: (minValue: string) => string) {
     this._scanStore.addScan({
       value: minValue,
-      resolver: this._scanConfig.minValue.resolver(errorMsg),
+      resolver: this.#scanConfig.minValue.resolver(errorMsg),
     });
 
     return this;
@@ -23,7 +23,7 @@ export class ScanObject {
   minLength(minLength: number, errorMsg?: (minLength: string) => string) {
     this._scanStore.addScan({
       value: minLength,
-      resolver: this._scanConfig.minLength.resolver(errorMsg),
+      resolver: this.#scanConfig.minLength.resolver(errorMsg),
     });
 
     return this;
@@ -31,7 +31,7 @@ export class ScanObject {
 
   numeric(errorMsg?: () => string) {
     this._scanStore.addScan({
-      resolver: this._scanConfig.numeric.resolver(errorMsg),
+      resolver: this.#scanConfig.numeric.resolver(errorMsg),
     });
 
     return this;
@@ -39,7 +39,7 @@ export class ScanObject {
 
   email(errorMsg?: () => string) {
     this._scanStore.addScan({
-      resolver: this._scanConfig.email.resolver(errorMsg),
+      resolver: this.#scanConfig.email.resolver(errorMsg),
     });
 
     return this;
@@ -47,7 +47,7 @@ export class ScanObject {
 
   trim(errorMsg?: () => string) {
     this._scanStore.addScan({
-      resolver: this._scanConfig.trim.resolver(errorMsg),
+      resolver: this.#scanConfig.trim.resolver(errorMsg),
     });
   }
 }
