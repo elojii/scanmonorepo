@@ -12,12 +12,13 @@ type Args<Schema extends object> = {
 };
 
 export const useForm = <Schema extends object>({ defaultSchema, resolver, onError, onSuccess }: Args<Schema>) => {
-  const [errors, setErrors] = useState<ScanErrorObjectType<Schema>>();
+  const [errors, setErrors] = useState<ScanErrorObjectType<Schema>>({} as ScanErrorObjectType<Schema>);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const state = useRef<Partial<Record<keyof Schema, HTMLInputElement>>>({});
 
   const handleSetFormErrors = useCallback((errors: ScanErrorObjectType<Schema>) => {
+    console.log("hi");
     setErrors(errors);
   }, []);
   const handleSetFormLoading = useCallback((loading: boolean) => {
@@ -81,5 +82,37 @@ export const useForm = <Schema extends object>({ defaultSchema, resolver, onErro
     return { ...currentState, toFocus, toBlur };
   };
 
-  return { register, handleSubmit, errors, isLoading, useManipulate };
+  const useClearErrors = () => {
+    const clearError = (errorFields?: keyof Schema | (keyof Schema)[]) => {
+      if (Object.keys(errors).length === 0 || !errorFields) return;
+
+      const isArrayCheck = Array.isArray(errorFields);
+
+      if (isArrayCheck && errorFields.length === 0) {
+        setErrors({} as ScanErrorObjectType<Schema>);
+      }
+
+      if (isArrayCheck) {
+        setErrors((prev) => {
+          const result = { ...prev };
+          for (const field of errorFields) delete result[field];
+
+          return result;
+        });
+      }
+
+      if (typeof errorFields === "string") {
+        setErrors((prev) => {
+          const result = { ...prev };
+          delete result[errorFields];
+
+          return result;
+        });
+      }
+    };
+
+    return clearError;
+  };
+
+  return { register, handleSubmit, errors, isLoading, useManipulate, useClearErrors };
 };

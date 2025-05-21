@@ -13,7 +13,7 @@ const chainOfChecks: ScanSchema<LoginForm> = {
 };
 
 export default function App() {
-  const { register, handleSubmit, errors, useManipulate } = useForm<LoginForm>({
+  const { register, handleSubmit, errors, useManipulate, useClearErrors } = useForm<LoginForm>({
     defaultSchema: {
       age: "24",
       name: "test@gmail.com",
@@ -28,6 +28,8 @@ export default function App() {
   const submit = async (data: LoginForm) => {
     console.log(data);
   };
+
+  const clearErrors = useClearErrors();
 
   return (
     <>
@@ -45,7 +47,6 @@ export default function App() {
             type="text"
             {...register("name", {
               required: true,
-              disabled: false,
             })}
             className="mt-2 p-2 border rounded-md border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -71,6 +72,10 @@ export default function App() {
           className="mt-4 p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors"
         >
           Submit
+        </button>
+
+        <button type="button" onClick={() => clearErrors(["age", "name"])}>
+          clear errors
         </button>
       </form>
     </>
