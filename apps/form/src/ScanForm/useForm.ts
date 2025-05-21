@@ -84,11 +84,12 @@ export const useForm = <Schema extends object>({ defaultSchema, resolver, onErro
 
   const useClearErrors = () => {
     const clearError = (errorFields?: keyof Schema | (keyof Schema)[]) => {
-      if (Object.keys(errors).length === 0 || !errorFields) return;
-
+      if (Object.keys(errors).length === 0) return;
+      console.log(Object.keys(errors).length === 0);
       const isArrayCheck = Array.isArray(errorFields);
 
-      if (isArrayCheck && errorFields.length === 0) {
+      if ((isArrayCheck && errorFields.length === 0) || !errorFields) {
+        console.log("here");
         setErrors({} as ScanErrorObjectType<Schema>);
       }
 

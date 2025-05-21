@@ -74,7 +74,7 @@ export default function App() {
           Submit
         </button>
 
-        <button type="button" onClick={() => clearErrors(["age", "name"])}>
+        <button type="button" onClick={() => clearErrors()}>
           clear errors
         </button>
       </form>
